@@ -1,0 +1,265 @@
+/* Theme Variables */
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: rgba(30, 41, 59, 0.7);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: rgba(255, 255, 255, 0.08);
+    
+    /* System Accents */
+    --accent-health: #06b6d4; /* Cyan */
+    --accent-health-glow: rgba(6, 182, 212, 0.3);
+    --accent-vote: #8b5cf6; /* Violet */
+    --accent-vote-glow: rgba(139, 92, 246, 0.3);
+    
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+}
+
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.8);
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border-color: rgba(0, 0, 0, 0.08);
+    
+    --accent-health: #0891b2;
+    --accent-health-glow: rgba(8, 145, 178, 0.15);
+    --accent-vote: #7c3aed;
+    --accent-vote-glow: rgba(124, 58, 237, 0.15);
+}
+
+/* Global Reset */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Accent Card Borders & Glows */
+.card-health {
+    border-top: 4px solid var(--accent-health);
+}
+.card-health:hover {
+    box-shadow: 0 8px 30px var(--accent-health-glow);
+    border-color: var(--accent-health);
+}
+
+.card-vote {
+    border-top: 4px solid var(--accent-vote);
+}
+.card-vote:hover {
+    box-shadow: 0 8px 30px var(--accent-vote-glow);
+    border-color: var(--accent-vote);
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Glowing text */
+.glow-text-health {
+    color: var(--accent-health);
+    text-shadow: 0 0 10px var(--accent-health-glow);
+}
+.glow-text-vote {
+    color: var(--accent-vote);
+    text-shadow: 0 0 10px var(--accent-vote-glow);
+}
+
+/* Form Styles */
+.form-control, .form-select {
+    background-color: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+[data-theme="light"] .form-control, [data-theme="light"] .form-select {
+    background-color: #ffffff;
+}
+.form-control:focus, .form-select:focus {
+    background-color: rgba(15, 23, 42, 0.7);
+    border-color: var(--accent-health);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.25rem var(--accent-health-glow);
+}
+[data-theme="light"] .form-control:focus, [data-theme="light"] .form-select:focus {
+    background-color: #ffffff;
+}
+
+.form-control-vote:focus {
+    border-color: var(--accent-vote) !important;
+    box-shadow: 0 0 0 0.25rem var(--accent-vote-glow) !important;
+}
+
+/* Button Customizations */
+.btn-health {
+    background-color: var(--accent-health);
+    color: #0f172a;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.3s ease;
+    border: none;
+}
+.btn-health:hover, .btn-health:focus {
+    background-color: #22d3ee;
+    color: #0f172a;
+    box-shadow: 0 0 15px var(--accent-health);
+}
+
+.btn-vote {
+    background-color: var(--accent-vote);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.3s ease;
+    border: none;
+}
+.btn-vote:hover, .btn-vote:focus {
+    background-color: #a78bfa;
+    color: #ffffff;
+    box-shadow: 0 0 15px var(--accent-vote);
+}
+
+/* Navigation Bar */
+.navbar-custom {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+}
+[data-theme="light"] .navbar-custom {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+/* Chatbot Interface */
+.chat-container {
+    height: 400px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.3);
+}
+.chat-bubble {
+    max-width: 75%;
+    padding: 0.75rem 1.25rem;
+    border-radius: 18px;
+    margin-bottom: 1rem;
+}
+.chat-bubble-user {
+    background-color: var(--accent-health);
+    color: #0f172a;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+.chat-bubble-bot {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+/* Sidebar Dashboard Navigation */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin-bottom: 0.5rem;
+}
+.sidebar-link:hover, .sidebar-link.active {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.sidebar-link-health.active {
+    border-left: 4px solid var(--accent-health);
+    color: var(--accent-health);
+}
+.sidebar-link-vote.active {
+    border-left: 4px solid var(--accent-vote);
+    color: var(--accent-vote);
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 6rem 0 4rem;
+    background: radial-gradient(circle at 50% 30%, rgba(6, 182, 212, 0.05), transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.05), transparent 50%);
+}
+
+/* Custom Badges */
+.badge-health {
+    background-color: var(--accent-health-glow);
+    color: var(--accent-health);
+    border: 1px solid var(--accent-health);
+}
+.badge-vote {
+    background-color: var(--accent-vote-glow);
+    color: var(--accent-vote);
+    border: 1px solid var(--accent-vote);
+}
+
+/* Footer styling */
+footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 2rem 0;
+    margin-top: auto;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-secondary);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Animation classes */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}

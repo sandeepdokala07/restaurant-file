@@ -1,0 +1,16 @@
+com\jobmatch\repository\JobRepository.class
+com\jobmatch\controller\RecommendationController.class
+com\jobmatch\model\Recommendation.class
+com\jobmatch\controller\AuthController.class
+com\jobmatch\controller\JobController.class
+com\jobmatch\service\AILayerService.class
+com\jobmatch\repository\RecommendationRepository.class
+com\jobmatch\model\Resume.class
+com\jobmatch\model\User.class
+com\jobmatch\config\DatabaseSeeder.class
+com\jobmatch\repository\UserRepository.class
+com\jobmatch\controller\ResumeController.class
+com\jobmatch\JobMatchApplication.class
+com\jobmatch\repository\ResumeRepository.class
+com\jobmatch\service\JobMatchService.class
+com\jobmatch\model\Job.class
